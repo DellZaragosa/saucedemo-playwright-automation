@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
-import { checkoutInfo } from '../data/TestData';
+import { checkoutInfo, threeItems } from '../data/TestData';
 
 export const test = base.extend({
     loggedInPage: async ({ page }, use) => {
@@ -37,6 +37,33 @@ export const test = base.extend({
 
         await expect(checkoutOverviewPage).toHaveURL(/checkout-complete/);
         await use(checkoutOverviewPage);
+    },
+
+    threeItemCartPage: async ({ loggedInPage }, use) => {
+        for (const name of threeItems) {
+            await loggedInPage
+                .locator('[data-test="inventory-item"]')
+                .filter({ hasText: name })
+                .getByRole('button', { name: 'Add to cart' })
+                .click();
+        }
+
+        await loggedInPage.locator('[data-test="shopping-cart-link"]').click();
+
+        await expect(loggedInPage).toHaveURL(/cart/);
+        await expect(loggedInPage.locator('[data-test="inventory-item"]')).toHaveCount(3);
+        await use(loggedInPage);
+    },
+
+    threeItemOverviewPage: async ({ threeItemCartPage }, use) => {
+        const checkoutPage = new CheckoutPage(threeItemCartPage);
+
+        await threeItemCartPage.getByRole('button', { name: 'Checkout' }).click();
+        await checkoutPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
+
+        await expect(threeItemCartPage).toHaveURL(/checkout-step-two/);
+        await expect(threeItemCartPage.locator('[data-test="inventory-item"]')).toHaveCount(3);
+        await use(threeItemCartPage);
     },
 });
 
