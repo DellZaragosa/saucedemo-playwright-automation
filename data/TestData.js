@@ -8,3 +8,5 @@ export const checkoutInfo = {
     lastName: 'Doe',
     postalCode: '12345',
 };
+
+export const threeItems = ['Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce Labs Bolt T-Shirt'];
