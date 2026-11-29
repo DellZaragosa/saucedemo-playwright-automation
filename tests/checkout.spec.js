@@ -1,6 +1,7 @@
 import { test, expect } from './fixture';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { checkoutInfo } from '../data/TestData';
+import { readItems } from '../utils/helpers';
 
 test('TC-CHKOUT-001: Complete a purchase with valid details @smoke', async ({ loggedInPage: page }) => {
     const checkoutPage = new CheckoutPage(page);
@@ -63,6 +64,21 @@ test('TC-CHKOUT-006: Cancel on information page returns to cart', async ({ check
 
     await expect(page).toHaveURL(/cart/);
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
+});
+
+test('TC-CHKOUT-007: Overview lists the same items as the cart', async ({ threeItemCartPage: page }) => {
+    const checkoutPage = new CheckoutPage(page);
+    const itemsInCart = await readItems(page);
+
+    await page.getByRole('button', { name: 'Checkout' }).click();
+    await checkoutPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
+    
+    await expect(page).toHaveURL(/checkout-step-two/);
+    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(3);
+
+    const itemsInOverview = await readItems(page);
+
+    expect(itemsInOverview).toEqual(itemsInCart);
 });
 
 test('TC-CHKOUT-010: Cancel on overview page', async ({ checkoutOverviewPage: page }) => {
