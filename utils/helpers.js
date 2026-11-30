@@ -5,3 +5,7 @@ export async function readItems(page) {
         quantities: await page.locator('[data-test="item-quantity"]').allTextContents(),
     };
 }
+
+export function toNumber(text) {
+    return Number(text.replace(/[^0-9.]/g, ''));
+}
