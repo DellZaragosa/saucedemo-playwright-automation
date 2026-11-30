@@ -1,7 +1,7 @@
 import { test, expect } from './fixture';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { checkoutInfo } from '../data/TestData';
-import { readItems } from '../utils/helpers';
+import { readItems, toNumber } from '../utils/helpers';
 
 test('TC-CHKOUT-001: Complete a purchase with valid details @smoke', async ({ loggedInPage: page }) => {
     const checkoutPage = new CheckoutPage(page);
@@ -79,6 +79,28 @@ test('TC-CHKOUT-007: Overview lists the same items as the cart', async ({ threeI
     const itemsInOverview = await readItems(page);
 
     expect(itemsInOverview).toEqual(itemsInCart);
+});
+
+test('TC-CHKOUT-008: Item total equals the sum of item prices', async ({ threeItemOverviewPage: page }) => {
+    const prices = await page.locator('[data-test="inventory-item-price"]').allTextContents();
+    let sum = 0;
+
+    for (const price of prices) {
+        sum += toNumber(price);
+    }
+
+    await expect(page.locator('[data-test="subtotal-label"]')).toContainText(sum.toFixed(2));
+});
+
+test('TC-CHKOUT-009: Tax and order total are calculated correctly', async ({ threeItemOverviewPage: page }) => {
+    const itemTotal = toNumber(await page.locator('[data-test="subtotal-label"]').textContent());
+    const taxText = await page.locator('[data-test="tax-label"]').textContent();
+    const tax = toNumber(taxText);
+    const total = toNumber(await page.locator('[data-test="total-label"]').textContent());
+
+    expect(total).toBeCloseTo(itemTotal + tax, 2);
+    expect(tax).toBeCloseTo(itemTotal * 0.08, 2);
+    expect(taxText.split('.')[1]).toHaveLength(2);
 });
 
 test('TC-CHKOUT-010: Cancel on overview page', async ({ checkoutOverviewPage: page }) => {
