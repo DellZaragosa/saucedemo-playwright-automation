@@ -3,7 +3,7 @@
 
 UI test automation for SauceDemo using Playwright and JavaScript. Each test maps to a manual case in saucedemo-qa-testing.
 
-**Status:** In progress. All 9 smoke cases and the full Login module (TC-LOGIN-001 to 015) are automated.
+**Status:** In progress. All 9 smoke cases, the full Login module (TC-LOGIN-001 to 015) and the full Checkout module (TC-CHKOUT-001 to 014) are automated. One known bug (BUG-005) is covered by an expected-failure test.
 
 ## Tech stack
 Playwright · JavaScript · Node.js · GitHub Actions
@@ -15,13 +15,13 @@ npm install
 npx playwright install
 ```
 
-## Run all tests:
+## Run all tests
 
 ```bash
 npm test
 ```
 
-## Run only the smoke tests:
+## Run only the smoke tests
 
 ```bash
 npm run test:smoke
@@ -31,7 +31,8 @@ npm run test:smoke
 
 - `tests/` – test files, one per module, plus shared fixtures
 - `pages/` – page objects (LoginPage, CheckoutPage)
-- `data/` – test data such as users and checkout details
+- `data/` – test data (users, checkout details, item names)
+- `utils/` – shared helper functions
 
 ## Coverage
 
@@ -40,17 +41,18 @@ npm run test:smoke
 | Login | 15 | 15 | 4 |
 | Products | 10 | 3 | 3 |
 | Cart | 12 | 1 | 1 |
-| Checkout | 14 | 1 | 1 |
+| Checkout | 14 | 14 | 1 |
 | Navigation | 5 | 0 | 0 |
-| **Total** | **56** | **20** | **9** |
+| **Total** | **56** | **33** | **9** |
 
-Each test title starts with its manual case ID (for example `TC-LOGIN-003`), so tests can be matched to the cases in [saucedemo-qa-testing](https://github.com/DellZaragosa/saucedemo-qa-testing).
+Tests for open bugs use `test.fail()` and name the bug in the reason, so the suite stays green while the bug exists and fails when it is fixed. Example: TC-CHKOUT-013 (BUG-005).
 
 ## Next
 
-- Checkout validation cases (TC-CHKOUT-002 to 005)
 - Cart and product list regression cases
-- Page objects for the checkout and inventory pages
+- Navigation cases
+- Page objects for the Products page
+- Tests for the remaining known bugs (BUG-001 to 004 and BUG-006), using `test.fail()`
 
 ## Links
 
