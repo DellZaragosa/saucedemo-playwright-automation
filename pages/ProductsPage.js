@@ -13,6 +13,14 @@ export class ProductsPage {
             .click();
     }
 
+    async removeFromCart(name) {
+        await this.page
+            .locator('[data-test="inventory-item"]')
+            .filter({ hasText: name })
+            .getByRole('button', { name: 'Remove' })
+            .click();
+    }
+
     async addItems(names) {
         for (const name of names) {
             await this.addToCart(name);
