@@ -1,6 +1,6 @@
 import { test, expect } from './fixture';
 import { ProductsPage } from '../pages/ProductsPage';
-import { threeItems } from '../data/TestData';
+import { threeItems, twoItems } from '../data/TestData';
 
 test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage: page }) => {
     const product = page.locator('[data-test="inventory-item"]').first();
@@ -30,4 +30,16 @@ test('TC-CART-002: Add multiple items to cart', async ({ loggedInPage: page }) =
     await productsPage.openCart();
 
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(threeItems);
+});
+
+test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page }) => {
+    const productsPage = new ProductsPage(page);
+
+    await productsPage.addItems(twoItems);
+    await expect(productsPage.cartBadge).toHaveText('2');
+
+    await productsPage.openCart();
+    await productsPage.removeFromCart(twoItems[0]);
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([twoItems[1]]);
+    await expect(productsPage.cartBadge).toHaveText('1');
 });
