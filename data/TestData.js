@@ -10,3 +10,5 @@ export const checkoutInfo = {
 };
 
 export const threeItems = ['Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce Labs Bolt T-Shirt'];
+
+export const twoItems = ['Sauce Labs Backpack', 'Sauce Labs Bike Light'];
