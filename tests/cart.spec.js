@@ -62,3 +62,15 @@ test('TC-CART-004: Remove item using Remove button on Products page', async ({ l
 
     await expect(productsPage.cartBadge).toBeHidden();
 });
+
+test('TC-CART-005: Remove all items leaves an empty cart', async ({ loggedInPage: page }) => {
+    const productsPage = new ProductsPage(page);
+
+    await productsPage.addItems(twoItems);
+    await expect(productsPage.cartBadge).toHaveText('2');
+
+    await productsPage.openCart();
+    await productsPage.removeItems(twoItems);
+    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
+    await expect(productsPage.cartBadge).toBeHidden();
+});
