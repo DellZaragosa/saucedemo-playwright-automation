@@ -1,7 +1,8 @@
 import { test, expect } from './fixture';
 import { ProductsPage } from '../pages/ProductsPage';
+import { CartPage } from '../pages/CartPage';
+import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { threeItems, twoItems } from '../data/TestData';
-import { readItems } from '../utils/helpers';
 
 test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage: page }) => {
     const product = page.locator('[data-test="inventory-item"]').first();
@@ -35,14 +36,15 @@ test('TC-CART-002: Add multiple items to cart', async ({ loggedInPage: page }) =
 
 test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page }) => {
     const productsPage = new ProductsPage(page);
+    const cartPage = new CartPage(page);
 
     await productsPage.addItems(twoItems);
     await expect(productsPage.cartBadge).toHaveText('2');
 
     await productsPage.openCart();
-    await productsPage.removeFromCart(twoItems[0]);
+    await cartPage.removeFromCart(twoItems[0]);
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([twoItems[1]]);
-    await expect(productsPage.cartBadge).toHaveText('1');
+    await expect(cartPage.cartBadge).toHaveText('1');
 });
 
 test('TC-CART-004: Remove item using Remove button on Products page', async ({ loggedInPage: page }) => {
@@ -65,18 +67,22 @@ test('TC-CART-004: Remove item using Remove button on Products page', async ({ l
 
 test('TC-CART-005: Remove all items leaves an empty cart', async ({ loggedInPage: page }) => {
     const productsPage = new ProductsPage(page);
+    const cartPage = new CartPage(page);
 
     await productsPage.addItems(twoItems);
     await expect(productsPage.cartBadge).toHaveText('2');
 
     await productsPage.openCart();
-    await productsPage.removeItems(twoItems);
+    await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
+
+    await cartPage.removeItems(twoItems);
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
-    await expect(productsPage.cartBadge).toBeHidden();
+    await expect(cartPage.cartBadge).toBeHidden();
 });
 
 test('TC-CART-006: Cart persists after page refresh', async ({ loggedInPage: page }) => {
     const productsPage = new ProductsPage(page);
+    const cartPage = new CartPage(page);
 
     await productsPage.addItems(twoItems);
     await expect(productsPage.cartBadge).toHaveText('2');
@@ -85,12 +91,14 @@ test('TC-CART-006: Cart persists after page refresh', async ({ loggedInPage: pag
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(2);
 
     await page.reload();
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(twoItems)
-    await expect(productsPage.cartBadge).toHaveText('2');
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(twoItems);
+    await expect(cartPage.cartBadge).toHaveText('2');
 });
 
 test('TC-CART-007: Cart persists when navigating between pages', async ({ loggedInPage: page }) => {
     const productsPage = new ProductsPage(page);
+    const cartPage = new CartPage(page);
+    const productDetailsPage = new ProductDetailsPage(page);
     const itemName = twoItems[0];
 
     await productsPage.addToCart(itemName);
@@ -100,20 +108,18 @@ test('TC-CART-007: Cart persists when navigating between pages', async ({ logged
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
 
     await page.getByRole('button', { name: 'Continue Shopping' }).click();
+    await expect(page).toHaveURL(/inventory/); // Confirms the products page opened
     await expect(productsPage.cartBadge).toHaveText('1');
 
-    await page
-            .locator('[data-test="inventory-item"]')
-            .filter({ hasText: itemName })
-            .locator('[data-test="inventory-item-name"]')
-            .click();
-
+    await productsPage.openDetails(itemName);
     await expect(page).toHaveURL(/inventory-item/); // Confirms the details page opened
-    await expect(productsPage.cartBadge).toHaveText('1');
+    await expect(productDetailsPage.cartBadge).toHaveText('1');
 
-    await productsPage.openCart();
+    await productDetailsPage.openCart();
+    await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
+
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(itemName);
-    await expect(productsPage.cartBadge).toHaveText('1');
+    await expect(cartPage.cartBadge).toHaveText('1');
 });
 
 test('TC-CART-008: Cart price matches product list price', async ({ loggedInPage: page }) => {
