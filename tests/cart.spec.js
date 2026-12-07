@@ -47,9 +47,9 @@ test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page 
 
 test('TC-CART-004: Remove item using Remove button on Products page', async ({ loggedInPage: page }) => {
     const productsPage = new ProductsPage(page);
-    const itemName = [twoItems[0]];
+    const itemName = twoItems[0];
     
-    await productsPage.addItems(itemName);
+    await productsPage.addToCart(itemName);
     await expect(productsPage.cartBadge).toHaveText('1');
 
     await productsPage.removeFromCart(itemName);
@@ -87,4 +87,31 @@ test('TC-CART-006: Cart persists after page refresh', async ({ loggedInPage: pag
     await page.reload();
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(twoItems)
     await expect(productsPage.cartBadge).toHaveText('2');
+});
+
+test('TC-CART-007: Cart persists when navigating between pages', async ({ loggedInPage: page }) => {
+    const productsPage = new ProductsPage(page);
+    const itemName = twoItems[0];
+
+    await productsPage.addToCart(itemName);
+    await expect(productsPage.cartBadge).toHaveText('1');
+
+    await productsPage.openCart();
+    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
+
+    await page.getByRole('button', { name: 'Continue Shopping' }).click();
+    await expect(productsPage.cartBadge).toHaveText('1');
+
+    await page
+            .locator('[data-test="inventory-item"]')
+            .filter({ hasText: itemName })
+            .locator('[data-test="inventory-item-name"]')
+            .click();
+
+    await expect(page).toHaveURL(/inventory-item/); // Confirms the details page opened
+    await expect(productsPage.cartBadge).toHaveText('1');
+
+    await productsPage.openCart();
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(itemName);
+    await expect(productsPage.cartBadge).toHaveText('1');
 });
