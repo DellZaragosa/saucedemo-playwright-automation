@@ -148,6 +148,9 @@ test('TC-CART-009: Add item from product details page', async ({ loggedInPage: p
 
     await productsPage.openDetails(itemName);
     await expect(page).toHaveURL(/inventory-item/);
+    
+    // Wait for the details page content
+    await expect(page.getByRole('button', { name: 'Back to products '})).toBeVisible();
 
     await productDetailsPage.addToCartButton.click();
     await expect(productDetailsPage.removeButton).toBeVisible();
