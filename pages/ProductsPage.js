@@ -1,10 +1,6 @@
-export class ProductsPage {
-    constructor(page) {
-        this.page = page;
-        this.cartLink = page.locator('[data-test="shopping-cart-link"]');
-        this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
-    }
+import { BasePage } from './BasePage';
 
+export class ProductsPage extends BasePage {
     async addToCart(name) {
         await this.page
             .locator('[data-test="inventory-item"]')
@@ -27,14 +23,11 @@ export class ProductsPage {
         }
     }
 
-    async removeItems(names) {
-        for (const name of names) {
-            await this.removeFromCart(name);
-        }
-    }
-
-    async openCart() {
-        await this.cartLink.click();
-    }
-
+    async openDetails(name) {
+        await this.page
+            .locator('[data-test="inventory-item"]')
+            .filter({ hasText: name })
+            .locator('[data-test="inventory-item-name"]')
+            .click();
+    }   
 } 
