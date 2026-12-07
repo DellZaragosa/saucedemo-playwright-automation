@@ -74,3 +74,17 @@ test('TC-CART-005: Remove all items leaves an empty cart', async ({ loggedInPage
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
     await expect(productsPage.cartBadge).toBeHidden();
 });
+
+test('TC-CART-006: Cart persists after page refresh', async ({ loggedInPage: page }) => {
+    const productsPage = new ProductsPage(page);
+
+    await productsPage.addItems(twoItems);
+    await expect(productsPage.cartBadge).toHaveText('2');
+
+    await productsPage.openCart();
+    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(2);
+
+    await page.reload();
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(twoItems)
+    await expect(productsPage.cartBadge).toHaveText('2');
+});
