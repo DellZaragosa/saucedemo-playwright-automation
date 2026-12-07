@@ -140,3 +140,20 @@ test('TC-CART-008: Cart price matches product list price', async ({ loggedInPage
 
     await expect(bikeLightPrice).toHaveText(listPrice);
 });
+
+test('TC-CART-009: Add item from product details page', async ({ loggedInPage: page }) => {
+    const productsPage = new ProductsPage(page);
+    const productDetailsPage = new ProductDetailsPage(page);
+    const itemName = twoItems[0];
+
+    await productsPage.openDetails(itemName);
+    await expect(page).toHaveURL(/inventory-item/);
+
+    await productDetailsPage.addToCartButton.click();
+    await expect(productDetailsPage.removeButton).toBeVisible();
+    await expect(productDetailsPage.cartBadge).toHaveText('1');
+
+    await productDetailsPage.openCart();
+    await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([itemName]);
+});
