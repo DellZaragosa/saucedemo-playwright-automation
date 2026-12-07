@@ -27,6 +27,12 @@ export class ProductsPage {
         }
     }
 
+    async removeItems(names) {
+        for (const name of names) {
+            await this.removeFromCart(name);
+        }
+    }
+
     async openCart() {
         await this.cartLink.click();
     }
