@@ -1,6 +1,7 @@
 import { test, expect } from './fixture';
 import { ProductsPage } from '../pages/ProductsPage';
 import { threeItems, twoItems } from '../data/TestData';
+import { readItems } from '../utils/helpers';
 
 test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage: page }) => {
     const product = page.locator('[data-test="inventory-item"]').first();
@@ -42,4 +43,22 @@ test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page 
     await productsPage.removeFromCart(twoItems[0]);
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([twoItems[1]]);
     await expect(productsPage.cartBadge).toHaveText('1');
+});
+
+test('TC-CART-004: Remove item using Remove button on Products page', async ({ loggedInPage: page }) => {
+    const productsPage = new ProductsPage(page);
+    const itemName = [twoItems[0]];
+    
+    await productsPage.addItems(itemName);
+    await expect(productsPage.cartBadge).toHaveText('1');
+
+    await productsPage.removeFromCart(itemName);
+
+    await expect(page
+        .locator('[data-test="inventory-item"]')
+        .filter({ hasText: itemName })
+        .getByRole('button', { name: 'Add to cart' }))
+        .toBeVisible();
+
+    await expect(productsPage.cartBadge).toBeHidden();
 });
