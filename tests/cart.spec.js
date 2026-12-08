@@ -1,8 +1,9 @@
 import { test, expect } from './fixture';
+import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
-import { threeItems, twoItems } from '../data/TestData';
+import { threeItems, twoItems, users } from '../data/TestData';
 
 test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage: page }) => {
     const product = page.locator('[data-test="inventory-item"]').first();
@@ -159,4 +160,28 @@ test('TC-CART-009: Add item from product details page', async ({ loggedInPage: p
     await productDetailsPage.openCart();
     await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([itemName]);
+});
+
+test('TC-CART-011: Cart contents after logout and login', async ({ loggedInPage: page }) => {
+    const productsPage = new ProductsPage(page);
+    const loginPage = new LoginPage(page);
+    const cartPage = new CartPage(page);
+    const itemName = twoItems[0];
+
+    await productsPage.addToCart(itemName);
+    await expect(productsPage.cartBadge).toHaveText('1');
+
+    await page.locator('#react-burger-menu-btn').click();
+    await page.locator('[data-test="logout-sidebar-link"]').click();
+    await expect(page).toHaveURL('/');
+
+    await loginPage.login(users.standard.username, users.standard.password);
+    await expect(page).toHaveURL(/inventory/);
+
+    await productsPage.openCart();
+    await expect(page).toHaveURL(/cart/);
+
+    // Behavior recorded: The cart is kept after logout and login
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([itemName]);
+    await expect(cartPage.cartBadge).toHaveText('1');
 });
