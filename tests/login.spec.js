@@ -10,13 +10,11 @@ test('TC-LOGIN-001: Login with valid credentials @smoke', async ({ page, loginPa
     await expect(productsPage.title).toHaveText('Products');
 });
 
-test('TC-LOGIN-002: Login fails with wrong password @smoke', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-002: Login fails with wrong password @smoke', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(users.standard.username, 'wrong_pass');
 
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
     await expect(page).toHaveURL('/');
 });
 
