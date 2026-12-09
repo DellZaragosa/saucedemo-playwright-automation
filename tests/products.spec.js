@@ -1,4 +1,4 @@
-import { test, expect } from './fixture'
+import { test, expect } from '../fixtures/fixture';
 
 test('TC-PROD-001: Product list loads after login @smoke', async ({ loggedInPage: page }) => {
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(6);

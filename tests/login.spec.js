@@ -1,4 +1,4 @@
-import { test, expect } from './fixture';
+import { test, expect } from '../fixtures/fixture';
 import { LoginPage } from '../pages/LoginPage';
 import { users } from '../data/TestData';
 

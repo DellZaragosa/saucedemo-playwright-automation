@@ -1,4 +1,4 @@
-import { test, expect } from './fixture';
+import { test, expect } from '../fixtures/fixture';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { checkoutInfo } from '../data/TestData';
 import { readItems, toNumber } from '../utils/helpers';
