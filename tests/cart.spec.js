@@ -3,7 +3,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
-import { threeItems, twoItems, users } from '../data/TestData';
+import { threeItems, twoItems, allItems, users } from '../data/TestData';
 
 test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage: page }) => {
     const product = page.locator('[data-test="inventory-item"]').first();
@@ -200,4 +200,28 @@ test('TC-CART-011: Cart contents after logout and login', async ({ loggedInPage:
     // Behavior recorded: The cart is kept after logout and login
     await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([itemName]);
     await expect(cartPage.cartBadge).toHaveText('1');
+});
+
+test('TC-CART-012: Add and remove items as problem_user', async ({ page }) => {
+    test.fail(true, 'BUG-002: Three products cannot be added to the cart as problem_user');
+
+    const loginPage = new LoginPage(page);
+    const productsPage = new ProductsPage(page);
+    const cartPage = new CartPage(page);
+
+    await loginPage.goto();
+    await loginPage.login(users.problem.username, users.problem.password);
+    await expect(page).toHaveURL(/inventory/);
+
+    await productsPage.addItems(allItems);
+
+    // Correct behavior: all six products are added
+    await expect(productsPage.cartBadge).toHaveText('6');
+
+    await productsPage.openCart();
+    await expect(page).toHaveURL(/cart/);
+    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(allItems);
+
+    await cartPage.removeFromCart(allItems[0]);
+    await expect(cartPage.cartBadge).toHaveText('5');
 });
