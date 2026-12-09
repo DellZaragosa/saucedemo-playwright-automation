@@ -3,6 +3,7 @@ export class BasePage {
         this.page = page;
         this.cartLink = page.locator('[data-test="shopping-cart-link"]');
         this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+        this.title = page.locator('[data-test="title"]');
     }
 
     async openCart() {
