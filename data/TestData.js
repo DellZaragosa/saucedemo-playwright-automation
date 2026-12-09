@@ -1,6 +1,7 @@
 export const users = {
-    standard: { username: 'standard_user', password: 'secret_sauce'},
-    lockedOut: { username: 'locked_out_user', password: 'secret_sauce'},
+    standard: { username: 'standard_user', password: 'secret_sauce' },
+    lockedOut: { username: 'locked_out_user', password: 'secret_sauce' },
+    problem: { username:'problem_user', password: 'secret_sauce' },
 };
 
 export const checkoutInfo = {
@@ -12,3 +13,12 @@ export const checkoutInfo = {
 export const threeItems = ['Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce Labs Bolt T-Shirt'];
 
 export const twoItems = ['Sauce Labs Backpack', 'Sauce Labs Bike Light'];
+
+export const allItems = [
+    'Sauce Labs Backpack',
+    'Sauce Labs Bike Light',
+    'Sauce Labs Bolt T-Shirt',
+    'Sauce Labs Fleece Jacket',
+    'Sauce Labs Onesie',
+    'Test.allTheThings() T-Shirt (Red)',
+];
