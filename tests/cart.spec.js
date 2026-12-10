@@ -33,16 +33,15 @@ test('TC-CART-002: Add multiple items to cart', async ({ loggedInPage, productsP
     await expect(cartPage.itemNames).toHaveText(threeItems);
 });
 
-test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
-    const cartPage = new CartPage(page);
-
+test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page, productsPage, cartPage }) => {
     await productsPage.addItems(twoItems);
     await expect(productsPage.cartBadge).toHaveText('2');
 
     await productsPage.openCart();
+    await expect(page).toHaveURL(/cart/);
+    
     await cartPage.removeFromCart(twoItems[0]);
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([twoItems[1]]);
+    await expect(cartPage.itemNames).toHaveText([twoItems[1]]);
     await expect(cartPage.cartBadge).toHaveText('1');
 });
 
