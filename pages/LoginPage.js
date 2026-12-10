@@ -5,6 +5,9 @@ export class LoginPage {
         this.passwordInput = page.getByPlaceholder('Password');
         this.loginButton = page.getByRole('button', { name: 'Login' });
         this.errorMessage = page.locator('[data-test="error"]');
+        this.errorButton = page.locator('[data-test="error-button"]');
+        this.usernameErrorIcon = page.getByPlaceholder('Username').locator('..').locator('svg');
+        this.passwordErrorIcon = page.getByPlaceholder('Password').locator('..').locator('svg');
     }
 
     async goto() {

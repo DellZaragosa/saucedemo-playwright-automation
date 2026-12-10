@@ -1,5 +1,4 @@
 import { test, expect } from '../fixtures/fixture';
-import { LoginPage } from '../pages/LoginPage';
 import { users } from '../data/TestData';
 
 test('TC-LOGIN-001: Login with valid credentials @smoke', async ({ page, loginPage, productsPage }) => {
@@ -107,26 +106,21 @@ test('TC-LOGIN-012: Special characters and injection-style text', async ({ page,
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-013: Dismiss the login error message', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    const errorMessage = page.locator('[data-test="error"]');
-    const usernameIcon = page.getByPlaceholder('Username').locator('..').locator('svg');
-    const passwordIcon = page.getByPlaceholder('Password').locator('..').locator('svg');
-
+test('TC-LOGIN-013: Dismiss the login error message', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login('invalid', 'invalid');
 
-    await expect(errorMessage).toBeVisible();
-    await expect(usernameIcon).toBeVisible();
-    await expect(passwordIcon).toBeVisible();
+    await expect(loginPage.errorMessage).toBeVisible();
+    await expect(loginPage.usernameErrorIcon).toBeVisible();
+    await expect(loginPage.passwordErrorIcon).toBeVisible();
     await expect(loginPage.usernameInput).toHaveClass(/\berror\b/);
     await expect(loginPage.passwordInput).toHaveClass(/\berror\b/);
 
-    await page.locator('[data-test="error-button"]').click();
+    await loginPage.errorButton.click();
 
-    await expect(errorMessage).toBeHidden();
-    await expect(usernameIcon).toHaveCount(0);
-    await expect(passwordIcon).toHaveCount(0);
+    await expect(loginPage.errorMessage).toBeHidden();
+    await expect(loginPage.usernameErrorIcon).toHaveCount(0);
+    await expect(loginPage.passwordErrorIcon).toHaveCount(0);
     await expect(loginPage.usernameInput).not.toHaveClass(/\berror\b/);
     await expect(loginPage.passwordInput).not.toHaveClass(/\berror\b/);
     await expect(page).toHaveURL('/');
