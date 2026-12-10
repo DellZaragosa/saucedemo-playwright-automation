@@ -4,6 +4,7 @@ export class CartPage extends BasePage {
     constructor(page) {
         super(page);
         this.itemNames = page.locator('[data-test="inventory-item-name"]');
+        this.items = page.locator('[data-test="inventory-item"]');
     }
 
     async removeFromCart(name) {
