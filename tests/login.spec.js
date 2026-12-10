@@ -133,13 +133,12 @@ test('TC-LOGIN-014: Direct URL access without login @smoke', async ({ page, logi
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-015: Logout returns to login page @smoke', async ({ loggedInPage: page }) => {
-    await page.locator('#react-burger-menu-btn').click();
-    await page.locator('[data-test="logout-sidebar-link"]').click();
-    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+test('TC-LOGIN-015: Logout returns to login page @smoke', async ({ loggedInPage: page, productsPage, loginPage }) => {
+    await productsPage.logout();
+    await expect(loginPage.loginButton).toBeVisible();
     
     await page.goBack();
 
-    await expect(page.locator('[data-test="error"]')).toContainText("You can only access '/inventory.html' when you are logged in.");
+    await expect(loginPage.errorMessage).toContainText("You can only access '/inventory.html' when you are logged in.");
     await expect(page).toHaveURL('/');
 });
