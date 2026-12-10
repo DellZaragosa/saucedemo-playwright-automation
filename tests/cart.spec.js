@@ -1,8 +1,4 @@
 import { test, expect } from '../fixtures/fixture';
-import { LoginPage } from '../pages/LoginPage';
-import { ProductsPage } from '../pages/ProductsPage';
-import { CartPage } from '../pages/CartPage';
-import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { threeItems, twoItems, allItems, users } from '../data/TestData';
 
 test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage, productsPage, cartPage }) => {
