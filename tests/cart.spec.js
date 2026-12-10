@@ -150,17 +150,13 @@ test('TC-CART-010: Checkout with an empty cart', async ({ loggedInPage: page, pr
     await expect(page).toHaveURL(/cart/);
 });
 
-test('TC-CART-011: Cart contents after logout and login', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
-    const loginPage = new LoginPage(page);
-    const cartPage = new CartPage(page);
+test('TC-CART-011: Cart contents after logout and login', async ({ loggedInPage: page, loginPage, productsPage, cartPage }) => {
     const itemName = twoItems[0];
 
     await productsPage.addToCart(itemName);
     await expect(productsPage.cartBadge).toHaveText('1');
 
-    await page.locator('#react-burger-menu-btn').click();
-    await page.locator('[data-test="logout-sidebar-link"]').click();
+    await productsPage.logout();
     await expect(page).toHaveURL('/');
 
     await loginPage.login(users.standard.username, users.standard.password);
@@ -170,7 +166,7 @@ test('TC-CART-011: Cart contents after logout and login', async ({ loggedInPage:
     await expect(page).toHaveURL(/cart/);
 
     // Behavior recorded: The cart is kept after logout and login
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([itemName]);
+    await expect(cartPage.itemNames).toHaveText([itemName]);
     await expect(cartPage.cartBadge).toHaveText('1');
 });
 
