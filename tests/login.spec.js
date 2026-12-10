@@ -18,98 +18,79 @@ test('TC-LOGIN-002: Login fails with wrong password @smoke', async ({ page, logi
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-003: Login fails with unregistered username', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-003: Login fails with unregistered username', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login('fake_user', users.standard.password);
 
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-004: Login fails with empty username', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-004: Login fails with empty username', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login('', users.standard.password);
 
-    await expect(page.locator('[data-test="error"]')).toContainText('Username is required');
+    await expect(loginPage.errorMessage).toContainText('Username is required');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-005: Login fails with empty password', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-005: Login fails with empty password', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(users.standard.username, '');
 
-    await expect(page.locator('[data-test="error"]')).toContainText('Password is required');
+    await expect(loginPage.errorMessage).toContainText('Password is required');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-006: Login fails with both fields empty', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-006: Login fails with both fields empty', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login('', '');
 
-    await expect(page.locator('[data-test="error"]')).toContainText('Username is required');
+    await expect(loginPage.errorMessage).toContainText('Username is required');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-007: Locked-out user cannot log in', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-007: Locked-out user cannot log in', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(users.lockedOut.username, users.lockedOut.password);
 
-    await expect(page.locator('[data-test="error"]')).toContainText('user has been locked out');
+    await expect(loginPage.errorMessage).toContainText('user has been locked out');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-008: Username is case sensitive', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-008: Username is case sensitive', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(users.standard.username.toUpperCase(), users.standard.password);
 
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-009: Password is case sensitive', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-009: Password is case sensitive', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(users.standard.username, users.standard.password.toUpperCase());
 
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-010: Trailing space in username', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-010: Trailing space in username', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(users.standard.username + ' ', users.standard.password);
 
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-011: Very long input in both fields', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+test('TC-LOGIN-011: Very long input in both fields', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login('a'.repeat(200), 'a'.repeat(200));
     
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-012: Special characters and injection-style text', async ({ page }) => {
-    const loginPage = new LoginPage(page);
+test('TC-LOGIN-012: Special characters and injection-style text', async ({ page, loginPage }) => {
     let alertShown = false;
 
     page.on('dialog', async (dialog) => {
@@ -120,7 +101,7 @@ test('TC-LOGIN-012: Special characters and injection-style text', async ({ page 
     await loginPage.goto();
     await loginPage.login("' OR 1=1 --", '<script>');
     
-    await expect(page.locator('[data-test="error"]')).toContainText('do not match');
+    await expect(loginPage.errorMessage).toContainText('do not match');
     await expect(loginPage.usernameInput).toBeEditable();
     expect(alertShown).toBe(false);
     await expect(page).toHaveURL('/');
@@ -151,10 +132,10 @@ test('TC-LOGIN-013: Dismiss the login error message', async ({ page }) => {
     await expect(page).toHaveURL('/');
 });
 
-test('TC-LOGIN-014: Direct URL access without login @smoke', async ({ page }) => {
+test('TC-LOGIN-014: Direct URL access without login @smoke', async ({ page, loginPage }) => {
     await page.goto('/inventory.html');
 
-    await expect(page.locator('[data-test="error"]')).toContainText("You can only access '/inventory.html' when you are logged in.");
+    await expect(loginPage.errorMessage).toContainText("You can only access '/inventory.html' when you are logged in.");
     await expect(page).toHaveURL('/');
 });
 
