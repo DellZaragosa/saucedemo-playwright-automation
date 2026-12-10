@@ -81,19 +81,16 @@ test('TC-CART-006: Cart persists after page refresh', async ({ loggedInPage: pag
     await expect(cartPage.cartBadge).toHaveText('2');
 });
 
-test('TC-CART-007: Cart persists when navigating between pages', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
-    const cartPage = new CartPage(page);
-    const productDetailsPage = new ProductDetailsPage(page);
+test('TC-CART-007: Cart persists when navigating between pages', async ({ loggedInPage: page, productsPage, productDetailsPage, cartPage }) => {
     const itemName = twoItems[0];
 
     await productsPage.addToCart(itemName);
     await expect(productsPage.cartBadge).toHaveText('1');
 
     await productsPage.openCart();
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
+    await expect(cartPage.items).toHaveCount(1);
 
-    await page.getByRole('button', { name: 'Continue Shopping' }).click();
+    await cartPage.continueShoppingButton.click();
     await expect(page).toHaveURL(/inventory/); // Confirms the products page opened
     await expect(productsPage.cartBadge).toHaveText('1');
 
@@ -104,7 +101,7 @@ test('TC-CART-007: Cart persists when navigating between pages', async ({ logged
     await productDetailsPage.openCart();
     await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
 
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(itemName);
+    await expect(cartPage.itemNames).toHaveText([itemName]);
     await expect(cartPage.cartBadge).toHaveText('1');
 });
 
