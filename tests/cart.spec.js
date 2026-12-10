@@ -39,14 +39,13 @@ test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page,
 
     await productsPage.openCart();
     await expect(page).toHaveURL(/cart/);
-    
+
     await cartPage.removeFromCart(twoItems[0]);
     await expect(cartPage.itemNames).toHaveText([twoItems[1]]);
     await expect(cartPage.cartBadge).toHaveText('1');
 });
 
-test('TC-CART-004: Remove item using Remove button on Products page', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
+test('TC-CART-004: Remove item using Remove button on Products page', async ({ loggedInPage, productsPage }) => {
     const itemName = twoItems[0];
     
     await productsPage.addToCart(itemName);
@@ -54,12 +53,7 @@ test('TC-CART-004: Remove item using Remove button on Products page', async ({ l
 
     await productsPage.removeFromCart(itemName);
 
-    await expect(page
-        .locator('[data-test="inventory-item"]')
-        .filter({ hasText: itemName })
-        .getByRole('button', { name: 'Add to cart' }))
-        .toBeVisible();
-
+    await expect(productsPage.addToCartButton(itemName)).toBeVisible();
     await expect(productsPage.cartBadge).toBeHidden();
 });
 

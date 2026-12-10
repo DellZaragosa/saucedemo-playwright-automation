@@ -1,12 +1,15 @@
 import { BasePage } from './BasePage';
 
 export class ProductsPage extends BasePage {
-    async addToCart(name) {
-        await this.page
+    addToCartButton(name) {
+        return this.page
             .locator('[data-test="inventory-item"]')
             .filter({ hasText: name })
-            .getByRole('button', { name: 'Add to cart' })
-            .click();
+            .getByRole('button', { name: 'Add to cart' });
+    }
+
+    async addToCart(name) {
+        await this.addToCartButton(name).click();
     }
 
     async removeFromCart(name) {
