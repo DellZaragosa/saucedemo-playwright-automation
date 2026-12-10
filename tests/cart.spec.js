@@ -5,23 +5,22 @@ import { CartPage } from '../pages/CartPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { threeItems, twoItems, allItems, users } from '../data/TestData';
 
-test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage: page }) => {
-    const product = page.locator('[data-test="inventory-item"]').first();
-    const name = await product.locator('[data-test="inventory-item-name"]').textContent();
-    const description = await product.locator('[data-test="inventory-item-desc"]').textContent();
-    const price = await product.locator('[data-test="inventory-item-price"]').textContent();
-    const cartItem = page.locator('[data-test="inventory-item"]');
+test('TC-CART-001: Added item appears in cart with correct details @smoke', async ({ loggedInPage, productsPage, cartPage }) => {
+    const backpack = twoItems[0];
+    const price = await productsPage.itemPrice(backpack).textContent();
+    const description = await productsPage.itemDescription(backpack).textContent();
     
-    await page.getByRole('button', { name: 'Add to cart' }).first().click();
-    await expect(page.getByRole('button', { name: 'Remove' }).first()).toBeVisible();
-    await page.locator('[data-test="shopping-cart-link"]').click();
+    await productsPage.addToCart(backpack);
+    await expect(productsPage.cartBadge).toHaveText('1');
+
+    await productsPage.openCart();
     
-    await expect(cartItem).toHaveCount(1);
-    await expect(cartItem.locator('[data-test="item-quantity"]')).toHaveText('1');
-    await expect(cartItem.locator('[data-test="inventory-item-name"]')).toHaveText(name);
-    await expect(cartItem.locator('[data-test="inventory-item-desc"]')).toHaveText(description);
-    await expect(cartItem.locator('[data-test="inventory-item-price"]')).toHaveText(price);
-    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
+    await expect(cartPage.items).toHaveCount(1);
+    await expect(cartPage.itemQuantity(backpack)).toHaveText('1');
+    await expect(cartPage.itemNames).toHaveText([backpack]);
+    await expect(cartPage.itemDescription(backpack)).toHaveText(description);
+    await expect(cartPage.itemPrice(backpack)).toHaveText(price);
+    await expect(cartPage.cartBadge).toHaveText('1');
 });
 
 test('TC-CART-002: Add multiple items to cart', async ({ loggedInPage, productsPage, cartPage }) => {

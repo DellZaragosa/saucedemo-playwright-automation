@@ -29,4 +29,18 @@ export class CartPage extends BasePage {
             .filter({ hasText: name })
             .locator('[data-test="inventory-item-price"]');
     }
+
+    itemDescription(name) {
+        return this.page
+            .locator('[data-test="inventory-item"]')
+            .filter({ hasText: name })
+            .locator('[data-test="inventory-item-desc"]');
+    }
+
+    itemQuantity(name) {
+        return this.page
+            .locator('[data-test="inventory-item"]')
+            .filter({ hasText: name })
+            .locator('[data-test="item-quantity"]');
+    }
 }
