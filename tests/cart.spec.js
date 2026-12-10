@@ -170,12 +170,8 @@ test('TC-CART-011: Cart contents after logout and login', async ({ loggedInPage:
     await expect(cartPage.cartBadge).toHaveText('1');
 });
 
-test('TC-CART-012: Add and remove items as problem_user', async ({ page }) => {
+test('TC-CART-012: Add and remove items as problem_user', async ({ page, loginPage, productsPage, cartPage }) => {
     test.fail(true, 'BUG-002: Three products cannot be added to the cart as problem_user');
-
-    const loginPage = new LoginPage(page);
-    const productsPage = new ProductsPage(page);
-    const cartPage = new CartPage(page);
 
     await loginPage.goto();
     await loginPage.login(users.problem.username, users.problem.password);
@@ -183,12 +179,12 @@ test('TC-CART-012: Add and remove items as problem_user', async ({ page }) => {
 
     await productsPage.addItems(allItems);
 
-    // Correct behavior: all six products are added
+    // Correct behavior: All six products are added
     await expect(productsPage.cartBadge).toHaveText('6');
 
     await productsPage.openCart();
     await expect(page).toHaveURL(/cart/);
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(allItems);
+    await expect(cartPage.itemNames).toHaveText(allItems);
 
     await cartPage.removeFromCart(allItems[0]);
     await expect(cartPage.cartBadge).toHaveText('5');
