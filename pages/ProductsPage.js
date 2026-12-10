@@ -32,5 +32,12 @@ export class ProductsPage extends BasePage {
             .filter({ hasText: name })
             .locator('[data-test="inventory-item-name"]')
             .click();
-    }   
+    }
+    
+    itemPrice(name) {
+        return this.page
+            .locator('[data-test="inventory-item"]')
+            .filter({ hasText: name })
+            .locator('[data-test="inventory-item-price"]');
+    }
 } 

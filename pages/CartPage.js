@@ -21,4 +21,11 @@ export class CartPage extends BasePage {
             await this.removeFromCart(name);
         }
     }
+
+    itemPrice(name) {
+        return this.page
+            .locator('[data-test="inventory-item"]')
+            .filter({ hasText: name })
+            .locator('[data-test="inventory-item-price"]');
+    }
 }

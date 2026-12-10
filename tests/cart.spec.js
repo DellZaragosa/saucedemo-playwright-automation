@@ -105,15 +105,9 @@ test('TC-CART-007: Cart persists when navigating between pages', async ({ logged
     await expect(cartPage.cartBadge).toHaveText('1');
 });
 
-test('TC-CART-008: Cart price matches product list price', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
+test('TC-CART-008: Cart price matches product list price', async ({ loggedInPage: page, productsPage, cartPage }) => {
     const bikeLight = twoItems[1];
-    const bikeLightPrice = await page
-        .locator('[data-test="inventory-item"]')
-        .filter({ hasText: bikeLight })
-        .locator('[data-test="inventory-item-price"]');
-
-    const listPrice = await bikeLightPrice.textContent();
+    const listPrice = await productsPage.itemPrice(bikeLight).textContent();
     
     await productsPage.addToCart(bikeLight);
     await expect(productsPage.cartBadge).toHaveText('1');
@@ -121,7 +115,7 @@ test('TC-CART-008: Cart price matches product list price', async ({ loggedInPage
     await productsPage.openCart();
     await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
 
-    await expect(bikeLightPrice).toHaveText(listPrice);
+    await expect(cartPage.itemPrice(bikeLight)).toHaveText(listPrice);
 });
 
 test('TC-CART-009: Add item from product details page', async ({ loggedInPage: page }) => {
