@@ -6,6 +6,7 @@ export class CartPage extends BasePage {
         this.itemNames = page.locator('[data-test="inventory-item-name"]');
         this.items = page.locator('[data-test="inventory-item"]');
         this.continueShoppingButton = page.getByRole('button', { name: 'Continue Shopping' });
+        this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
     }
 
     async removeFromCart(name) {

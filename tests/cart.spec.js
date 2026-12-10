@@ -136,17 +136,15 @@ test('TC-CART-009: Add item from product details page', async ({ loggedInPage: p
     await expect(cartPage.itemNames).toHaveText([itemName]);
 });
 
-test('TC-CART-010: Checkout with an empty cart', async ({ loggedInPage: page }) => {
+test('TC-CART-010: Checkout with an empty cart', async ({ loggedInPage: page, productsPage, cartPage }) => {
     test.fail(true, 'BUG-001: Checkout can be completed with an empty cart');
-
-    const productsPage = new ProductsPage(page);
 
     await expect(productsPage.cartBadge).toHaveCount(0);
 
     await productsPage.openCart();
     await expect(page).toHaveURL(/cart/);
 
-    await page.getByRole('button', { name: 'Checkout' }).click();
+    await cartPage.checkoutButton.click();
 
     // Correct behavior: checkout is blocked, so the user stays on the cart page
     await expect(page).toHaveURL(/cart/);
