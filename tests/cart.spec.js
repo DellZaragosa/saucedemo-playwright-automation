@@ -118,16 +118,14 @@ test('TC-CART-008: Cart price matches product list price', async ({ loggedInPage
     await expect(cartPage.itemPrice(bikeLight)).toHaveText(listPrice);
 });
 
-test('TC-CART-009: Add item from product details page', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
-    const productDetailsPage = new ProductDetailsPage(page);
+test('TC-CART-009: Add item from product details page', async ({ loggedInPage: page, productsPage, productDetailsPage, cartPage }) => {
     const itemName = twoItems[0];
 
     await productsPage.openDetails(itemName);
     await expect(page).toHaveURL(/inventory-item/);
     
     // Wait for the details page content
-    await expect(page.getByRole('button', { name: 'Back to products '})).toBeVisible();
+    await expect(productDetailsPage.backToProductsButton).toBeVisible();
 
     await productDetailsPage.addToCartButton.click();
     await expect(productDetailsPage.removeButton).toBeVisible();
@@ -135,7 +133,7 @@ test('TC-CART-009: Add item from product details page', async ({ loggedInPage: p
 
     await productDetailsPage.openCart();
     await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText([itemName]);
+    await expect(cartPage.itemNames).toHaveText([itemName]);
 });
 
 test('TC-CART-010: Checkout with an empty cart', async ({ loggedInPage: page }) => {

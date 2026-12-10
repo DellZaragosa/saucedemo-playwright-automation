@@ -5,5 +5,6 @@ export class ProductDetailsPage extends BasePage {
         super(page);
         this.addToCartButton = page.getByRole('button', { name: 'Add to cart' });
         this.removeButton = page.getByRole('button', { name: 'Remove' });
+        this.backToProductsButton = page.getByRole('button', { name: 'Back to products '});
     }
 }
