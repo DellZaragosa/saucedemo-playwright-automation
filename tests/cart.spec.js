@@ -24,15 +24,13 @@ test('TC-CART-001: Added item appears in cart with correct details @smoke', asyn
     await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
 });
 
-test('TC-CART-002: Add multiple items to cart', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
-
+test('TC-CART-002: Add multiple items to cart', async ({ loggedInPage, productsPage, cartPage }) => {
     await productsPage.addItems(threeItems);
     await expect(productsPage.cartBadge).toHaveText('3');
 
     await productsPage.openCart();
 
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(threeItems);
+    await expect(cartPage.itemNames).toHaveText(threeItems);
 });
 
 test('TC-CART-003: Remove item from the Cart page', async ({ loggedInPage: page }) => {
