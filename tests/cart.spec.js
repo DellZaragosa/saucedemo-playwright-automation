@@ -69,18 +69,15 @@ test('TC-CART-005: Remove all items leaves an empty cart', async ({ loggedInPage
     await expect(cartPage.cartBadge).toBeHidden();
 });
 
-test('TC-CART-006: Cart persists after page refresh', async ({ loggedInPage: page }) => {
-    const productsPage = new ProductsPage(page);
-    const cartPage = new CartPage(page);
-
+test('TC-CART-006: Cart persists after page refresh', async ({ loggedInPage: page, productsPage, cartPage }) => {
     await productsPage.addItems(twoItems);
     await expect(productsPage.cartBadge).toHaveText('2');
 
     await productsPage.openCart();
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(2);
+    await expect(cartPage.items).toHaveCount(2);
 
     await page.reload();
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText(twoItems);
+    await expect(cartPage.itemNames).toHaveText(twoItems);
     await expect(cartPage.cartBadge).toHaveText('2');
 });
 
