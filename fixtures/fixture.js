@@ -1,9 +1,11 @@
 import { test as base, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
-import { CheckoutPage } from '../pages/CheckoutPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
+import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
+import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
+import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
 import { checkoutInfo, threeItems } from '../data/TestData';
 
 export const test = base.extend({
@@ -21,6 +23,18 @@ export const test = base.extend({
 
     productDetailsPage: async ({ page }, use) => {
         await use(new ProductDetailsPage(page));
+    },
+
+    infoPage: async ({ page }, use) => {
+        await use(new CheckoutInfoPage(page));
+    },
+
+    overviewPage: async ({ page }, use) => {
+        await use(new CheckoutOverviewPage(page));
+    },
+
+    completePage: async ({ page }, use) => {
+        await use(new CheckoutCompletePage(page));
     },
 
     loggedInPage: async ({ page }, use) => {
@@ -43,9 +57,9 @@ export const test = base.extend({
     },
 
     checkoutOverviewPage: async ({ checkoutInfoPage }, use) => {
-        const checkoutPage = new CheckoutPage(checkoutInfoPage);
+        const infoPage = new CheckoutInfoPage(checkoutInfoPage);
 
-        await checkoutPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
+        await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
         
         await expect(checkoutInfoPage).toHaveURL(/checkout-step-two/);
         await use(checkoutInfoPage);
@@ -75,10 +89,10 @@ export const test = base.extend({
     },
 
     threeItemOverviewPage: async ({ threeItemCartPage }, use) => {
-        const checkoutPage = new CheckoutPage(threeItemCartPage);
+        const infoPage = new CheckoutInfoPage(threeItemCartPage);
 
         await threeItemCartPage.getByRole('button', { name: 'Checkout' }).click();
-        await checkoutPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
+        await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
 
         await expect(threeItemCartPage).toHaveURL(/checkout-step-two/);
         await expect(threeItemCartPage.locator('[data-test="inventory-item"]')).toHaveCount(3);

@@ -1,6 +1,8 @@
-export class CheckoutPage {
+import { BasePage } from "./BasePage";
+
+export class CheckoutInfoPage extends BasePage {
     constructor(page) {
-        this.page = page;
+        super(page);
         this.firstNameInput = page.getByPlaceholder('First Name');
         this.lastNameInput = page.getByPlaceholder('Last Name');
         this.postalcodeInput = page.getByPlaceholder('Zip/Postal Code');
