@@ -23,36 +23,28 @@ test('TC-CHKOUT-001: Complete a purchase with valid details @smoke', async ({ lo
     await expect(completePage.completeHeader).toHaveText('Thank you for your order!');
 });
 
-test('TC-CHKOUT-002: Checkout fails with empty first name', async ({ checkoutInfoPage: page }) => {
-    const infoPage = new CheckoutInfoPage(page);
-
+test('TC-CHKOUT-002: Checkout fails with empty first name', async ({ checkoutInfoPage: page, infoPage }) => {
     await infoPage.submitInformation('', checkoutInfo.lastName, checkoutInfo.postalCode);
 
     await expect(infoPage.errorMessage).toContainText('First Name is required');
     await expect(page).toHaveURL(/checkout-step-one/);
 });
 
-test('TC-CHKOUT-003: Checkout fails with empty last name', async ({ checkoutInfoPage: page }) => {
-    const infoPage = new CheckoutInfoPage(page);
-
+test('TC-CHKOUT-003: Checkout fails with empty last name', async ({ checkoutInfoPage: page, infoPage }) => {
     await infoPage.submitInformation(checkoutInfo.firstName, '', checkoutInfo.postalCode);
 
     await expect(infoPage.errorMessage).toContainText('Last Name is required');
     await expect(page).toHaveURL(/checkout-step-one/);
 });
 
-test('TC-CHKOUT-004: Checkout fails with empty postal code', async ({ checkoutInfoPage: page }) => {
-    const infoPage = new CheckoutInfoPage(page);
-
+test('TC-CHKOUT-004: Checkout fails with empty postal code', async ({ checkoutInfoPage: page, infoPage }) => {
     await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, '');
 
     await expect(infoPage.errorMessage).toContainText('Postal Code is required');
     await expect(page).toHaveURL(/checkout-step-one/);
 });
 
-test('TC-CHKOUT-005: Checkout fails with all fields empty', async ({ checkoutInfoPage: page }) => {
-    const infoPage = new CheckoutInfoPage(page);
-
+test('TC-CHKOUT-005: Checkout fails with all fields empty', async ({ checkoutInfoPage: page, infoPage }) => {
     await infoPage.submitInformation('', '', '');
 
     await expect(infoPage.errorMessage).toContainText('First Name is required');
@@ -135,10 +127,8 @@ test('TC-CHKOUT-012: Back Home returns to the Products page', async ({ orderComp
     await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
 });
 
-test('TC-CHKOUT-013: Unusual characters in information fields', async ({ checkoutInfoPage: page }) => {
+test('TC-CHKOUT-013: Unusual characters in information fields', async ({ checkoutInfoPage: page, infoPage }) => {
     test.fail(true, 'BUG-005: Name fields accept digits and symbols');
-    
-    const infoPage = new CheckoutInfoPage(page);
 
     await infoPage.submitInformation('12345', '@#$%', 'ABCDE');
 
