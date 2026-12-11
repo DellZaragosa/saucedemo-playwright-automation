@@ -1,26 +1,26 @@
 import { test, expect } from '../fixtures/fixture';
 import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
-import { checkoutInfo } from '../data/TestData';
+import { checkoutInfo, twoItems } from '../data/TestData';
 import { readItems, toNumber } from '../utils/helpers';
 
-test('TC-CHKOUT-001: Complete a purchase with valid details @smoke', async ({ loggedInPage: page }) => {
-    const infoPage = new CheckoutInfoPage(page);
+test('TC-CHKOUT-001: Complete a purchase with valid details @smoke', async ({ loggedInPage, productsPage, cartPage, infoPage, overviewPage, completePage }) => {
+    const itemName = twoItems[0];
 
-    await page.getByRole('button', { name: 'Add to cart' }).first().click();
-    await page.locator('[data-test="shopping-cart-link"]').click();
-    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
+    await productsPage.addToCart(itemName);
+    await productsPage.openCart();
+    await expect(cartPage.cartBadge).toHaveText('1');
+    await expect(cartPage.items).toHaveCount(1);
 
-    await page.getByRole('button', { name: 'Checkout' }).click();
-    await expect(page.locator('[data-test="title"]')).toContainText('Your Information');
+    await cartPage.checkoutButton.click();
+    await expect(infoPage.title).toContainText('Your Information');
 
     await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
 
-    await expect(page.locator('[data-test="title"]')).toContainText('Overview');
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
-    await page.getByRole('button', { name: 'Finish' }).click();
+    await expect(overviewPage.title).toContainText('Overview');
+    await expect(overviewPage.items).toHaveCount(1);
+    await overviewPage.finishButton.click();
 
-    await expect(page.locator('[data-test="complete-header"]')).toHaveText('Thank you for your order!');
+    await expect(completePage.completeHeader).toHaveText('Thank you for your order!');
 });
 
 test('TC-CHKOUT-002: Checkout fails with empty first name', async ({ checkoutInfoPage: page }) => {
