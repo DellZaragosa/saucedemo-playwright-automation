@@ -1,5 +1,4 @@
 import { test, expect } from '../fixtures/fixture';
-import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
 import { checkoutInfo, twoItems } from '../data/TestData';
 import { toNumber } from '../utils/helpers';
 
@@ -137,13 +136,12 @@ test('TC-CHKOUT-013: Unusual characters in information fields', async ({ checkou
     await expect(page).toHaveURL(/checkout-step-one/);
 });
 
-test('TC-CHKOUT-014: Very long input in information fields', async ({ checkoutInfoPage: page }) => {
-    const infoPage = new CheckoutInfoPage(page);
+test('TC-CHKOUT-014: Very long input in information fields', async ({ checkoutInfoPage: page, infoPage, overviewPage }) => {
     const longText = 'a'.repeat(200);
 
     await infoPage.submitInformation(longText, longText, longText);
 
-    //Behavior recorded: Long input is accepted and no crash occurs. The Checkout Overview opens.
+    // Behavior recorded: Long input is accepted and no crash occurs. The Checkout Overview opens.
     await expect(page).toHaveURL(/checkout-step-two/);
-    await expect(page.locator('[data-test="title"]')).toContainText('Overview');
+    await expect(overviewPage.title).toContainText('Overview');
 });
