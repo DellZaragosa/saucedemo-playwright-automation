@@ -94,16 +94,16 @@ test('TC-CHKOUT-009: Tax and order total are calculated correctly', async ({ thr
     expect(taxText.split('.')[1]).toHaveLength(2);
 });
 
-test('TC-CHKOUT-010: Cancel on overview page', async ({ checkoutOverviewPage: page }) => {
-    await page.getByRole('button', { name: 'Cancel' }).click();
+test('TC-CHKOUT-010: Cancel on overview page', async ({ checkoutOverviewPage: page, overviewPage, productsPage, cartPage }) => {
+    await overviewPage.cancelButton.click();
 
     await expect(page).toHaveURL(/inventory/);
-    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
+    await expect(productsPage.cartBadge).toHaveText('1');
 
     // Open the cart to confirm the item is still there.
-    await page.locator('[data-test="shopping-cart-link"]').click();
+    await productsPage.openCart();
 
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
+    await expect(cartPage.items).toHaveCount(1);
 });
 
 test('TC-CHKOUT-011: Cart is emptied after order completion', async ({ orderCompletePage: page }) => {

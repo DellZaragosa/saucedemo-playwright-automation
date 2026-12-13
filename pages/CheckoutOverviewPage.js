@@ -11,6 +11,7 @@ export class CheckoutOverviewPage extends BasePage {
         this.subTotal = page.locator('[data-test="subtotal-label"]');
         this.tax = page.locator('[data-test="tax-label"]');
         this.total = page.locator('[data-test="total-label"]');
+        this.cancelButton = page.getByRole('button', { name: 'Cancel' });
     }
 
     async readItems() {
