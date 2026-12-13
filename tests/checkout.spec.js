@@ -106,24 +106,25 @@ test('TC-CHKOUT-010: Cancel on overview page', async ({ checkoutOverviewPage: pa
     await expect(cartPage.items).toHaveCount(1);
 });
 
-test('TC-CHKOUT-011: Cart is emptied after order completion', async ({ orderCompletePage: page }) => {
-    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveCount(0);
+test('TC-CHKOUT-011: Cart is emptied after order completion', async ({ orderCompletePage: page, completePage, cartPage }) => {
+    await expect(completePage.cartBadge).toHaveCount(0);
 
-    await page.locator('[data-test="shopping-cart-link"]').click();
+    await completePage.openCart();
+    await expect(page).toHaveURL(/cart/); // Confirms the cart page opened
 
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
+    await expect(cartPage.items).toHaveCount(0);
 });
 
-test('TC-CHKOUT-012: Back Home returns to the Products page', async ({ orderCompletePage: page }) => {
-    await page.getByRole('button', { name: 'Back Home' }).click();
+test('TC-CHKOUT-012: Back Home returns to the Products page', async ({ orderCompletePage: page, completePage, productsPage, cartPage }) => {
+    await completePage.backHomeButton.click();
 
     await expect(page).toHaveURL(/inventory/);
-    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveCount(0);
+    await expect(productsPage.cartBadge).toHaveCount(0);
     
     // Open the cart to confirm it is empty.
-    await page.locator('[data-test="shopping-cart-link"]').click();
+    await productsPage.openCart();
 
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
+    await expect(cartPage.items).toHaveCount(0);
 });
 
 test('TC-CHKOUT-013: Unusual characters in information fields', async ({ checkoutInfoPage: page, infoPage }) => {
