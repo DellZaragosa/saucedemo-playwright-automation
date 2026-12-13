@@ -63,7 +63,7 @@ test('TC-CHKOUT-007: Overview lists the same items as the cart', async ({ threeI
 
     await cartPage.checkoutButton.click();
     await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
-    
+
     await expect(page).toHaveURL(/checkout-step-two/);
     await expect(overviewPage.items).toHaveCount(3);
 
@@ -72,22 +72,22 @@ test('TC-CHKOUT-007: Overview lists the same items as the cart', async ({ threeI
     expect(itemsInOverview).toEqual(itemsInCart);
 });
 
-test('TC-CHKOUT-008: Item total equals the sum of item prices', async ({ threeItemOverviewPage: page }) => {
-    const prices = await page.locator('[data-test="inventory-item-price"]').allTextContents();
+test('TC-CHKOUT-008: Item total equals the sum of item prices', async ({ threeItemOverviewPage, overviewPage }) => {
+    const prices = await overviewPage.itemPrices.allTextContents();
     let sum = 0;
 
     for (const price of prices) {
         sum += toNumber(price);
     }
 
-    await expect(page.locator('[data-test="subtotal-label"]')).toContainText(sum.toFixed(2));
+    await expect(overviewPage.subTotal).toContainText(sum.toFixed(2));
 });
 
-test('TC-CHKOUT-009: Tax and order total are calculated correctly', async ({ threeItemOverviewPage: page }) => {
-    const itemTotal = toNumber(await page.locator('[data-test="subtotal-label"]').textContent());
-    const taxText = await page.locator('[data-test="tax-label"]').textContent();
+test('TC-CHKOUT-009: Tax and order total are calculated correctly', async ({ threeItemOverviewPage, overviewPage }) => {
+    const itemTotal = toNumber(await overviewPage.subTotal.textContent());
+    const taxText = await overviewPage.tax.textContent();
     const tax = toNumber(taxText);
-    const total = toNumber(await page.locator('[data-test="total-label"]').textContent());
+    const total = toNumber(await overviewPage.total.textContent());
 
     expect(total).toBeCloseTo(itemTotal + tax, 2);
     expect(tax).toBeCloseTo(itemTotal * 0.08, 2);

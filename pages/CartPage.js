@@ -4,6 +4,8 @@ export class CartPage extends BasePage {
     constructor(page) {
         super(page);
         this.itemNames = page.locator('[data-test="inventory-item-name"]');
+        this.itemQuantities = page.locator('[data-test="item-quantity"]');
+        this.itemPrices = page.locator('[data-test="inventory-item-price"]');
         this.items = page.locator('[data-test="inventory-item"]');
         this.continueShoppingButton = page.getByRole('button', { name: 'Continue Shopping' });
         this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
@@ -46,9 +48,9 @@ export class CartPage extends BasePage {
 
     async readItems() {
         return {
-            names: await this.page.locator('[data-test="inventory-item-name"]').allTextContents(),
-            prices: await this.page.locator('[data-test="inventory-item-price"]').allTextContents(),
-            quantities: await this.page.locator('[data-test="item-quantity"]').allTextContents(),
+            names: await this.itemNames.allTextContents(),
+            prices: await this.itemPrices.allTextContents(),
+            quantities: await this.itemQuantities.allTextContents(),
         };
     }
 }
