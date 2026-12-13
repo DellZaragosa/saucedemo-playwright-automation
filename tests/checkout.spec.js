@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/fixture';
 import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
 import { checkoutInfo, twoItems } from '../data/TestData';
-import { readItems, toNumber } from '../utils/helpers';
+import { toNumber } from '../utils/helpers';
 
 test('TC-CHKOUT-001: Complete a purchase with valid details @smoke', async ({ loggedInPage, productsPage, cartPage, infoPage, overviewPage, completePage }) => {
     const itemName = twoItems[0];
@@ -58,17 +58,16 @@ test('TC-CHKOUT-006: Cancel on information page returns to cart', async ({ check
     await expect(cartPage.items).toHaveCount(1);
 });
 
-test('TC-CHKOUT-007: Overview lists the same items as the cart', async ({ threeItemCartPage: page }) => {
-    const infoPage = new CheckoutInfoPage(page);
-    const itemsInCart = await readItems(page);
+test('TC-CHKOUT-007: Overview lists the same items as the cart', async ({ threeItemCartPage: page, cartPage, infoPage, overviewPage }) => {
+    const itemsInCart = await cartPage.readItems();
 
-    await page.getByRole('button', { name: 'Checkout' }).click();
+    await cartPage.checkoutButton.click();
     await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
     
     await expect(page).toHaveURL(/checkout-step-two/);
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(3);
+    await expect(overviewPage.items).toHaveCount(3);
 
-    const itemsInOverview = await readItems(page);
+    const itemsInOverview = await overviewPage.readItems();
 
     expect(itemsInOverview).toEqual(itemsInCart);
 });

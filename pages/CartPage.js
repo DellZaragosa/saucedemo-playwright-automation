@@ -43,4 +43,12 @@ export class CartPage extends BasePage {
             .filter({ hasText: name })
             .locator('[data-test="item-quantity"]');
     }
+
+    async readItems() {
+        return {
+            names: await this.page.locator('[data-test="inventory-item-name"]').allTextContents(),
+            prices: await this.page.locator('[data-test="inventory-item-price"]').allTextContents(),
+            quantities: await this.page.locator('[data-test="item-quantity"]').allTextContents(),
+        };
+    }
 }
