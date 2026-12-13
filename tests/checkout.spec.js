@@ -51,11 +51,11 @@ test('TC-CHKOUT-005: Checkout fails with all fields empty', async ({ checkoutInf
     await expect(page).toHaveURL(/checkout-step-one/);
 });
 
-test('TC-CHKOUT-006: Cancel on information page returns to cart', async ({ checkoutInfoPage: page }) => {
-    await page.getByRole('button', { name: 'Cancel' }).click();
+test('TC-CHKOUT-006: Cancel on information page returns to cart', async ({ checkoutInfoPage: page, infoPage, cartPage }) => {
+    await infoPage.cancelButton.click();
 
     await expect(page).toHaveURL(/cart/);
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(1);
+    await expect(cartPage.items).toHaveCount(1);
 });
 
 test('TC-CHKOUT-007: Overview lists the same items as the cart', async ({ threeItemCartPage: page }) => {

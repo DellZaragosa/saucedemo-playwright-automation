@@ -8,6 +8,7 @@ export class CheckoutInfoPage extends BasePage {
         this.postalcodeInput = page.getByPlaceholder('Zip/Postal Code');
         this.continueButton = page.getByRole('button', { name: 'Continue' });
         this.errorMessage = page.locator('[data-test="error"]');
+        this.cancelButton = page.getByRole('button', { name: 'Cancel' });
     }
 
     async submitInformation(firstName, lastName, postalCode) {
