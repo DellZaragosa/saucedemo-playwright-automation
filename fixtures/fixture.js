@@ -54,17 +54,15 @@ export const test = base.extend({
         await use(loggedInPage);
     },
 
-    checkoutOverviewPage: async ({ checkoutInfoPage }, use) => {
-        const infoPage = new CheckoutInfoPage(checkoutInfoPage);
-
+    checkoutOverviewPage: async ({ checkoutInfoPage, infoPage }, use) => {
         await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
         
         await expect(checkoutInfoPage).toHaveURL(/checkout-step-two/);
         await use(checkoutInfoPage);
     },
 
-    orderCompletePage: async ({ checkoutOverviewPage }, use) => {
-        await checkoutOverviewPage.getByRole('button', { name: 'Finish' }).click();
+    orderCompletePage: async ({ checkoutOverviewPage, overviewPage }, use) => {
+        await overviewPage.finishButton.click();
 
         await expect(checkoutOverviewPage).toHaveURL(/checkout-complete/);
         await use(checkoutOverviewPage);
