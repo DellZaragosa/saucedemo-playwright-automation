@@ -6,7 +6,7 @@ import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
 import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
 import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
-import { checkoutInfo, threeItems } from '../data/TestData';
+import { checkoutInfo, threeItems, users } from '../data/TestData';
 
 export const test = base.extend({
     loginPage: async ({ page }, use) => {
@@ -37,11 +37,9 @@ export const test = base.extend({
         await use(new CheckoutCompletePage(page));
     },
 
-    loggedInPage: async ({ page }, use) => {
-        const loginPage = new LoginPage(page);
-
+    loggedInPage: async ({ page, loginPage }, use) => {
         await loginPage.goto();
-        await loginPage.login('standard_user', 'secret_sauce');
+        await loginPage.login(users.standard.username, users.standard.password);
         
         await expect(page).toHaveURL(/inventory/);
         await use(page);
