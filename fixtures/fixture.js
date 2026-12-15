@@ -6,7 +6,7 @@ import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 import { CheckoutInfoPage } from '../pages/CheckoutInfoPage';
 import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
 import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
-import { checkoutInfo, threeItems, users } from '../data/TestData';
+import { checkoutInfo, threeItems, twoItems, users } from '../data/TestData';
 
 export const test = base.extend({
     loginPage: async ({ page }, use) => {
@@ -45,10 +45,10 @@ export const test = base.extend({
         await use(page);
     },
 
-    checkoutInfoPage: async ({ loggedInPage }, use) => {
-        await loggedInPage.getByRole('button', { name: 'Add to cart' }).first().click();
-        await loggedInPage.locator('[data-test="shopping-cart-link"]').click();
-        await loggedInPage.getByRole('button', { name: 'Checkout' }).click();
+    checkoutInfoPage: async ({ loggedInPage, productsPage, cartPage }, use) => {
+        await productsPage.addToCart(twoItems[0]);
+        await productsPage.openCart();
+        await cartPage.checkoutButton.click();
 
         await expect(loggedInPage).toHaveURL(/checkout-step-one/);
         await use(loggedInPage);
