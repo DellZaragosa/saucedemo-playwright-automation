@@ -68,30 +68,21 @@ export const test = base.extend({
         await use(checkoutOverviewPage);
     },
 
-    threeItemCartPage: async ({ loggedInPage }, use) => {
-        for (const name of threeItems) {
-            await loggedInPage
-                .locator('[data-test="inventory-item"]')
-                .filter({ hasText: name })
-                .getByRole('button', { name: 'Add to cart' })
-                .click();
-        }
-
-        await loggedInPage.locator('[data-test="shopping-cart-link"]').click();
+    threeItemCartPage: async ({ loggedInPage, productsPage, cartPage }, use) => {
+        await productsPage.addItems(threeItems);
+        await productsPage.openCart();
 
         await expect(loggedInPage).toHaveURL(/cart/);
-        await expect(loggedInPage.locator('[data-test="inventory-item"]')).toHaveCount(3);
+        await expect(cartPage.items).toHaveCount(3);
         await use(loggedInPage);
     },
 
-    threeItemOverviewPage: async ({ threeItemCartPage }, use) => {
-        const infoPage = new CheckoutInfoPage(threeItemCartPage);
-
-        await threeItemCartPage.getByRole('button', { name: 'Checkout' }).click();
+    threeItemOverviewPage: async ({ threeItemCartPage, cartPage, infoPage, overviewPage }, use) => {
+        await cartPage.checkoutButton.click();
         await infoPage.submitInformation(checkoutInfo.firstName, checkoutInfo.lastName, checkoutInfo.postalCode);
 
         await expect(threeItemCartPage).toHaveURL(/checkout-step-two/);
-        await expect(threeItemCartPage.locator('[data-test="inventory-item"]')).toHaveCount(3);
+        await expect(overviewPage.items).toHaveCount(3);
         await use(threeItemCartPage);
     },
 });
