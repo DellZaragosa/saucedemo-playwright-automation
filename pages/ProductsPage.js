@@ -7,8 +7,9 @@ export class ProductsPage extends BasePage {
         this.itemNames = page.locator('[data-test="inventory-item-name"]');
         this.itemDescriptions = page.locator('[data-test="inventory-item-desc"]');
         this.itemPrices = page.locator('[data-test="inventory-item-price"]');
-        this.itemImages = this.items.getByRole('img')
+        this.itemImages = this.items.getByRole('img');
         this.addToCartButtons = page.getByRole('button', { name: 'Add to cart' });
+        this.sortDropdown = page.locator('[data-test="product-sort-container"]');
     }
 
     addToCartButton(name) {
