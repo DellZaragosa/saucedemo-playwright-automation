@@ -1,6 +1,16 @@
 import { BasePage } from './BasePage';
 
 export class ProductsPage extends BasePage {
+    constructor(page) {
+        super(page);
+        this.items = page.locator('[data-test="inventory-item"]');
+        this.itemNames = page.locator('[data-test="inventory-item-name"]');
+        this.itemDescriptions = page.locator('[data-test="inventory-item-desc"]');
+        this.itemPrices = page.locator('[data-test="inventory-item-price"]');
+        this.itemImages = this.items.getByRole('img')
+        this.addToCartButtons = page.getByRole('button', { name: 'Add to cart' });
+    }
+
     addToCartButton(name) {
         return this.page
             .locator('[data-test="inventory-item"]')

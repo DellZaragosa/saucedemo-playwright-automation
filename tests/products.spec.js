@@ -1,12 +1,12 @@
 import { test, expect } from '../fixtures/fixture';
 
-test('TC-PROD-001: Product list loads after login @smoke', async ({ loggedInPage: page }) => {
-    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(6);
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveCount(6);
-    await expect(page.locator('[data-test="inventory-item-desc"]')).toHaveCount(6);
-    await expect(page.locator('[data-test="inventory-item-price"]')).toHaveCount(6);
-    await expect(page.locator('.inventory_item_img img')).toHaveCount(6);
-    await expect(page.getByRole('button', { name: 'Add to cart' })).toHaveCount(6);
+test('TC-PROD-001: Product list loads after login @smoke', async ({ loggedInPage, productsPage }) => {
+    await expect(productsPage.items).toHaveCount(6);
+    await expect(productsPage.itemNames).toHaveCount(6);
+    await expect(productsPage.itemDescriptions).toHaveCount(6);
+    await expect(productsPage.itemPrices).toHaveCount(6);
+    await expect(productsPage.itemImages).toHaveCount(6);
+    await expect(productsPage.addToCartButtons).toHaveCount(6);
 });
 
 test('TC-PROD-004: Sort Price (low to high) @smoke', async ({ loggedInPage: page }) => {
