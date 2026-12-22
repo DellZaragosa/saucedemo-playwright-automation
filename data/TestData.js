@@ -22,3 +22,5 @@ export const allItems = [
     'Sauce Labs Onesie',
     'Test.allTheThings() T-Shirt (Red)',
 ];
+
+export const pricesLowToHigh = ['$7.99', '$9.99', '$15.99', '$15.99', '$29.99', '$49.99'];
