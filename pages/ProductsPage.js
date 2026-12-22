@@ -10,6 +10,7 @@ export class ProductsPage extends BasePage {
         this.itemImages = this.items.getByRole('img');
         this.addToCartButtons = page.getByRole('button', { name: 'Add to cart' });
         this.sortDropdown = page.locator('[data-test="product-sort-container"]');
+        this.removeButtons = page.getByRole('button', { name: 'Remove' });
     }
 
     addToCartButton(name) {

@@ -1,4 +1,5 @@
 import { test, expect } from '../fixtures/fixture';
+import { twoItems } from '../data/TestData';
 
 test('TC-PROD-001: Product list loads after login @smoke', async ({ loggedInPage, productsPage }) => {
     await expect(productsPage.items).toHaveCount(6);
@@ -15,10 +16,12 @@ test('TC-PROD-004: Sort Price (low to high) @smoke', async ({ loggedInPage, prod
     await expect(productsPage.itemPrices).toHaveText(['$7.99', '$9.99', '$15.99', '$15.99', '$29.99', '$49.99']);
 });
 
-test('TC-PROD-009: Add to cart button changes state @smoke', async ({ loggedInPage: page }) => {
-    await page.getByRole('button', { name: 'Add to cart' }).first().click();
+test('TC-PROD-009: Add to cart button changes state @smoke', async ({ loggedInPage, productsPage }) => {
+    const itemName = twoItems[0];
 
-    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(1);
-    await expect(page.getByRole('button', { name: 'Add to cart' })).toHaveCount(5);
-    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
+    await productsPage.addToCart(itemName);
+
+    await expect(productsPage.removeButtons).toHaveCount(1);
+    await expect(productsPage.addToCartButtons).toHaveCount(5);
+    await expect(productsPage.cartBadge).toHaveText('1');
 });
