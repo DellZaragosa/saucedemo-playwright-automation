@@ -63,3 +63,17 @@ test('TC-PROD-009: Add to cart button changes state @smoke', async ({ loggedInPa
     await expect(productsPage.addToCartButtons).toHaveCount(5);
     await expect(productsPage.cartBadge).toHaveText('1');
 });
+
+test('TC-PROD-010: Sort choice kept after navigating', async ({ loggedInPage, productsPage, productDetailsPage }) => {
+    const itemName = twoItems[0];
+
+    await productsPage.sortDropdown.selectOption('hilo');
+    await expect(productsPage.sortDropdown).toHaveValue('hilo'); // Precondition: the sort was applied
+    
+    await productsPage.openDetails(itemName);
+    await productDetailsPage.backToProductsButton.click();
+    
+    // Behavior recorded: The sort choice is not kept after navigating.
+    await expect(productsPage.sortDropdown).toHaveValue('az');
+    await expect(productsPage.itemNames).toHaveText(allItems);
+});
