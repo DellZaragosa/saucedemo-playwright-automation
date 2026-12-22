@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/fixture';
-import { twoItems } from '../data/TestData';
+import { allItems, twoItems } from '../data/TestData';
 
 test('TC-PROD-001: Product list loads after login @smoke', async ({ loggedInPage, productsPage }) => {
     await expect(productsPage.items).toHaveCount(6);
@@ -8,6 +8,11 @@ test('TC-PROD-001: Product list loads after login @smoke', async ({ loggedInPage
     await expect(productsPage.itemPrices).toHaveCount(6);
     await expect(productsPage.itemImages).toHaveCount(6);
     await expect(productsPage.addToCartButtons).toHaveCount(6);
+});
+
+test('TC-PROD-002: Default sort order', async ({ loggedInPage, productsPage }) => {
+    await expect(productsPage.sortDropdown).toHaveValue('az');
+    await expect(productsPage.itemNames).toHaveText(allItems);
 });
 
 test('TC-PROD-004: Sort Price (low to high) @smoke', async ({ loggedInPage, productsPage }) => {
