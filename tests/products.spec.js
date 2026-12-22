@@ -29,6 +29,14 @@ test('TC-PROD-004: Sort Price (low to high) @smoke', async ({ loggedInPage, prod
     await expect(productsPage.itemPrices).toHaveText(['$7.99', '$9.99', '$15.99', '$15.99', '$29.99', '$49.99']);
 });
 
+test('TC-PROD-005: Sort Price (high to low)', async ({ loggedInPage, productsPage }) => {
+    await expect(productsPage.sortDropdown).toHaveValue('az'); // Precondition: the default sort is A to Z
+    
+    await productsPage.sortDropdown.selectOption('hilo');
+
+    await expect(productsPage.itemPrices).toHaveText(['$49.99', '$29.99', '$15.99', '$15.99', '$9.99', '$7.99']);
+});
+
 test('TC-PROD-009: Add to cart button changes state @smoke', async ({ loggedInPage, productsPage }) => {
     const itemName = twoItems[0];
 
