@@ -15,6 +15,14 @@ test('TC-PROD-002: Default sort order', async ({ loggedInPage, productsPage }) =
     await expect(productsPage.itemNames).toHaveText(allItems);
 });
 
+test('TC-PROD-003: Sort Name (Z to A)', async ({ loggedInPage, productsPage }) => {
+    await expect(productsPage.sortDropdown).toHaveValue('az'); // Precondition: the default sort is A to Z
+
+    await productsPage.sortDropdown.selectOption('za');
+
+    await expect(productsPage.itemNames).toHaveText([...allItems].reverse());
+});
+
 test('TC-PROD-004: Sort Price (low to high) @smoke', async ({ loggedInPage, productsPage }) => {
     await productsPage.sortDropdown.selectOption('lohi');
 
