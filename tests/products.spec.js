@@ -39,6 +39,21 @@ test('TC-PROD-005: Sort Price (high to low)', async ({ loggedInPage, productsPag
     await expect(productsPage.itemPrices).toHaveText([...pricesLowToHigh].reverse());
 });
 
+test('TC-PROD-006: Equal prices keep a stable order', async ({ loggedInPage, productsPage }) => {
+    const boltTShirt = allItems[2];
+    const redTShirt = allItems[5];
+
+    for (let sort = 1; sort <= 3; sort++) {
+        await productsPage.sortDropdown.selectOption('az');
+        await productsPage.sortDropdown.selectOption('lohi');
+
+        // Behavior recorded: Equal prices keep the same order on every sort
+        await expect(productsPage.itemPrices).toHaveText(pricesLowToHigh);
+        await expect(productsPage.itemNames.nth(2)).toHaveText(boltTShirt);
+        await expect(productsPage.itemNames.nth(3)).toHaveText(redTShirt);
+    }
+});
+
 test('TC-PROD-009: Add to cart button changes state @smoke', async ({ loggedInPage, productsPage }) => {
     const itemName = twoItems[0];
 
